@@ -1,0 +1,54 @@
+# Methods (technical summary)
+
+## Study area and period
+Urban Bogotá: 112 UPZ with resident population (7.86 million, mean 2021–2025). Main exposure
+window 2021–2025; the full record 2019–2025 is used for station trends. 2020 is outside the window
+because of COVID-19 lockdown effects on emissions.
+
+## Air-quality data
+Hourly PM2.5 (and PM10) from the 19 RMCAB stations with a PM2.5 monitor, downloaded from the
+Envista report service (validated hourly averages). Hour labels are hour-ending local time (UTC−5)
+and are shifted to hour-start before aggregation.
+
+* Valid day: ≥ 18 valid hours (75 %). Valid station-year: ≥ 75 % valid days.
+* Station window mean: mean of the annual means of the valid years in 2021–2025.
+* Exceedance: share of valid days with daily mean > 15 µg/m³ (WHO 2021 24-h AQG) and > 37 µg/m³
+  (Colombian 24-h standard, Res. 2254/2017).
+
+## Exposure model
+Ordinary kriging (PyKrige 1.7) of the 19 station means, exponential variogram with sill = sample
+variance, practical range parameter 6 km and no nugget, on a 250 m grid in EPSG:3116. UPZ exposure
+is the mean of grid cells whose centroid falls inside the UPZ. Automatic variogram fitting with
+19 points produced a flat surface and was not used; the range was chosen by leave-one-station-out
+(LOSO) cross-validation among 2, 4 and 6 km with and without a 20 % nugget, and compared with IDW
+(power 1–3) and the global mean (`results/tables/kriging_cv.csv`).
+
+## Health impact assessment
+Log-linear concentration–response function for long-term PM2.5 and natural-cause mortality in
+adults ≥ 30 y: RR = 1.08 (95 % CI 1.06–1.09) per 10 µg/m³ (Chen & Hoek 2020, the systematic review
+underpinning the WHO 2021 AQG).
+
+AN = D₀ · [1 − exp(−β · max(C − C_cf, 0))], β = ln(RR)/10.
+
+* C: UPZ mean PM2.5 2021–2025.
+* C_cf: 25 (national standard = WHO IT-2), 15 (IT-3), 10 (IT-4), 5 µg/m³ (AQG).
+* D₀: mean annual natural deaths at age ≥ 30 in 2022–2024 by locality (SDS). Natural deaths are
+  all deaths except external causes (injuries, violence, poisoning, complications of medical care),
+  identified in the 6/67 cause list. 2020–2021 are excluded because of COVID-19 excess mortality.
+  Locality deaths are allocated to UPZ by population ≥ 30 y.
+* Uncertainty: currently from the RR confidence interval only (exposure uncertainty to be added
+  by Monte Carlo propagation of the kriging variance).
+
+## Vulnerability index
+Mean of the z-scores of four UPZ indicators (higher = more vulnerable):
+
+1. PM2.5 exposure;
+2. % population aged < 5 or ≥ 65 y (SDP projections, mean 2021–2025);
+3. public-space deficit, −ln(1 + effective public space, m²/inhabitant) (DADEP);
+4. % population in the subsidised health-insurance regime (locality, Encuesta Multipropósito 2021).
+
+Equal weights; sensitivity to weighting and to dropping each component is planned.
+
+## Deprivation gradient
+UPZ are grouped into quintiles of component 4. For each quintile we report population-weighted
+PM2.5 and the attributable death rate vs 5 µg/m³.

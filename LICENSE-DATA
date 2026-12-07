@@ -1,0 +1,6 @@
+Derived data, tables and figures in data/processed/, results/tables/ and results/figures/
+are licensed under the Creative Commons Attribution 4.0 International licence (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+
+Raw inputs in data/raw/ are redistributed unchanged for reproducibility and remain subject to
+the terms of their original publishers (SDA, SDP, SDS, DADEP; Bogotá open-data portal).

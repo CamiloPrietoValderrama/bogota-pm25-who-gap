@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite it as below."
+title: "Bogotá PM2.5: WHO–national compliance gap, exposure inequality and attributable mortality (2021–2025) — code and data"
+type: software
+authors:
+  - family-names: Prieto
+    given-names: Camilo
+    # orcid: https://orcid.org/0000-0000-0000-0000
+version: 0.1.0
+date-released: 2026-12-06
+license: MIT
+keywords: [PM2.5, air quality, WHO guidelines, health impact assessment, environmental justice, Bogotá, kriging]

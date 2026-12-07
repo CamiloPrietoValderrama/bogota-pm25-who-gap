@@ -1,0 +1,20 @@
+station,valid_days,days_gt_15,days_gt_37,pct_gt_15,pct_gt_37
+Colina,1571,331,2,21.07,0.13
+Usaquen,1553,351,3,22.6,0.19
+Usme,1735,545,8,31.41,0.46
+San Cristobal,1751,553,1,31.58,0.06
+Guaymaral,1678,592,5,35.28,0.3
+Centro de Alto Rendimiento,1738,626,8,36.02,0.46
+MinAmbiente,1746,640,10,36.66,0.57
+Suba,1628,650,13,39.93,0.8
+Bolivia,1604,670,1,41.77,0.06
+Las Ferias,1685,724,10,42.97,0.59
+Movil 7ma,1385,614,14,44.33,1.01
+Jazmin,1728,831,20,48.09,1.16
+Puente Aranda,1722,834,14,48.43,0.81
+Tunal,1710,896,27,52.4,1.58
+Ciudad Bolivar,1780,947,52,53.2,2.92
+Fontibon,1707,1066,29,62.45,1.7
+Movil Fontibon,1626,1082,59,66.54,3.63
+Kennedy,1660,1131,54,68.13,3.25
+Carvajal - Sevillana,1151,1135,363,98.61,31.54

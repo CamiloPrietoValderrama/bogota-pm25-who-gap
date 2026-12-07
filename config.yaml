@@ -1,0 +1,51 @@
+# Analysis configuration. Every number used by the pipeline lives here.
+paths:
+  raw: data/raw
+  processed: data/processed
+  tables: results/tables
+  figures: results/figures
+  pm25_hourly: data/raw/rmcab/RMCAB_PM25_horario_2019-2025.csv
+  pm10_hourly: data/raw/rmcab/RMCAB_PM10_horario_2019-2025.csv
+  population: data/raw/population/202503_upz_proyeccion_retroproyeccion_poblacion_2005_2035.ods
+  upz_zip: data/raw/public_space/upz_indicador_espacio_publico_geojson.zip
+  upz_member: JSON/IndUPZ.json
+  mortality: data/raw/mortality/SDS_mortalidad_causa_localidad_2005_2025.csv
+
+period:
+  record_start: 2019
+  record_end: 2025
+  window_start: 2021      # main exposure window
+  window_end: 2025
+
+completeness:
+  min_hours_per_day: 18   # valid day: >= 75% of 24 hourly values
+  min_pct_days_per_year: 75
+
+standards:                # µg/m³
+  who_aqg_annual: 5
+  who_aqg_24h: 15
+  national_annual: 25     # Resolución 2254 de 2017
+  national_24h: 37
+  extra_24h_thresholds: [45, 75]
+
+exposure:
+  crs: 3116               # MAGNA-SIRGAS / Colombia Bogotá
+  grid_m: 250
+  variogram_model: exponential
+  variogram_range_m: 6000 # fixed; automatic fitting collapsed to a flat surface (n = 19)
+  variogram_nugget: 0     # sill = sample variance of station means
+  cv_ranges_m: [2000, 4000, 6000]
+  cv_nuggets: [0, 0.2]
+  idw_powers: [1, 2, 3]
+
+hia:
+  rr_per_10: 1.08         # natural mortality, adults >= 30 y (Chen & Hoek 2020, WHO 2021 AQG)
+  rr_low: 1.06
+  rr_high: 1.09
+  counterfactuals: [25, 15, 10, 5]
+  baseline_years: [2022, 2023, 2024]  # 2020–2021 excluded (COVID-19 excess mortality)
+  min_age: 30
+
+vulnerability:
+  # equal-weight mean of z-scores; sign so that higher = more vulnerable
+  components: [pm25, pct_dependent_age, public_space_deficit, pct_subsidised]

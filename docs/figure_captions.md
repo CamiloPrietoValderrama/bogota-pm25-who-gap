@@ -1,0 +1,25 @@
+# Figure captions
+
+**Fig. 1.** Study area: the 112 urban UPZ of Bogotá and the 19 RMCAB stations measuring PM2.5,
+coloured by their 2021–2025 mean. Asterisks mark stations with fewer than five valid years.
+
+**Fig. 2.** Mean PM2.5 concentration 2021–2025 estimated by ordinary kriging (250 m grid; exponential
+variogram, 6 km range). Labels give station code and mean (µg/m³). Leave-one-station-out RMSE = 4.3 µg/m³
+(2.1 µg/m³ excluding Carvajal-Sevillana).
+
+**Fig. 3.** Asymmetric compliance: share of valid days, 2021–2025, with a daily mean above the WHO 2021
+24-h guideline (15 µg/m³) and above the Colombian 24-h standard (37 µg/m³), by station.
+
+**Fig. 4.** Annual natural deaths among adults ≥ 30 y attributable to PM2.5 above the WHO AQG (5 µg/m³),
+per 100,000 adults ≥ 30 y, by UPZ.
+
+**Fig. 5.** Vulnerability index by UPZ (mean z-score of PM2.5 exposure, % population < 5 or ≥ 65 y,
+public-space deficit and % in the subsidised health-insurance regime). The eight highest-ranked UPZ are labelled.
+
+**Fig. 6.** Bivariate map of PM2.5 exposure and socioeconomic deprivation (tertiles of each).
+
+**Fig. 7.** Annual natural deaths (≥ 30 y) attributable to PM2.5 for four counterfactual concentrations.
+Error bars: 95 % CI of the concentration–response function.
+
+**Fig. 8.** Annual mean PM2.5 by station, 2019–2025 (years with ≥ 75 % valid days; gaps not interpolated).
+Dashed lines: national annual standard (25 µg/m³) and WHO AQG (5 µg/m³).
