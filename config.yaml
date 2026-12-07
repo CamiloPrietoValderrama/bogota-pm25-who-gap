@@ -14,6 +14,10 @@ paths:
   properties_zip: data/raw/stratification/esoc.zip
   properties_member: Esoc.csv
   blocks_processed: data/processed/blocks.csv
+  satellite: data/raw/satellite/satpm_v6gl03_bogota_2021_2024.nc
+  dem: data/raw/dem/copernicus_dem_glo30_bogota.tif
+  osm_zip: data/raw/osm/osm_bogota_roads_industrial_20261207.zip
+  osm_member: osm_bogota_roads_industrial_20261207.json
 
 period:
   record_start: 2019
@@ -58,6 +62,22 @@ sensitivity:
   variogram_ranges_m: [4000, 6000, 20000]
   # alternative social-deprivation component for the index: locality % subsidised (EM 2021)
   alt_deprivation_component: pct_subsidised
+
+hybrid:
+  # regression kriging: OLS on covariates + ordinary kriging of residuals (selected variogram range)
+  covariates: [sat_pm25, major_road_km_500m, all_road_km_300m, industrial_pct_1km, elevation_m]
+  candidate_models:            # each is a list of covariates; compared by leave-one-station-out RMSE
+    - [sat_pm25]
+    - [sat_pm25, major_road_km_500m]
+    - [sat_pm25, all_road_km_300m]
+    - [sat_pm25, industrial_pct_1km]
+    - [sat_pm25, elevation_m]
+    - [major_road_km_500m, industrial_pct_1km]
+    - [sat_pm25, major_road_km_500m, industrial_pct_1km]
+  densify_m: 10
+  # satellite-offset model: SatPM + ordinary kriging of (station − SatPM); range and nugget by LOSO
+  offset_ranges_m: [4000, 6000, 10000, 20000]
+  offset_nuggets: [0, 0.2, 0.5]
 
 uncertainty:
   n_sim: 1000

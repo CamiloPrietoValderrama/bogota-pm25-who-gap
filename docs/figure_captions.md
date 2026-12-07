@@ -27,3 +27,8 @@ Dashed lines: national annual standard (25 µg/m³) and WHO AQG (5 µg/m³).
 **Fig. 9.** Distribution of residents of each socio-economic stratum by block-level 2021–2025 mean PM2.5.
 UPZ population is distributed to blocks and strata in proportion to residential units (SDP, 2025).
 Population of each stratum in brackets.
+
+**Fig. 10.** Mean PM2.5 from (a) ordinary kriging of the 19 RMCAB station means (main model), (b) the SatPM
+V6.GL.03 satellite-derived product as published (2021–2024), (c) the hybrid model (SatPM plus ordinary
+kriging of the station residuals), and (d) the difference hybrid − ordinary kriging. Leave-one-station-out
+RMSE and MAE (µg/m³) in each panel title. Triangles: RMCAB stations.

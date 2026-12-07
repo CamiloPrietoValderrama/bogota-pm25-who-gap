@@ -158,4 +158,34 @@ ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_xlabel("% of residents (block-lev
 ax.legend(ncol=5, frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.45, 1.0))
 ax.spines[["top", "right"]].set_visible(False)
 save(fig, "Fig9_exposure_by_stratum")
+# Fig 10 — ordinary kriging vs satellite product vs hybrid
+hg = pd.read_csv(path("processed") / "hybrid_grid.csv")
+hc = pd.read_csv(T / "hybrid_cv.csv")
+hsel = hc[hc.selected].iloc[0]; hok = hc.iloc[0]; hsat = hc[hc.model.str.startswith("Satellite")].iloc[0]
+g0 = CFG["exposure"]["grid_m"]
+ext = [hg.x.min() - g0 / 2, hg.x.max() + g0 / 2, hg.y.min() - g0 / 2, hg.y.max() + g0 / 2]
+ix = ((hg.x - hg.x.min()) / g0).round().astype(int); iy = ((hg.y - hg.y.min()) / g0).round().astype(int)
+def img(col):
+    a = np.full((iy.max() + 1, ix.max() + 1), np.nan); a[iy, ix] = hg[col]; return a
+hg["diff"] = hg.pm25_hybrid - hg.pm25_ok
+fig, axs = plt.subplots(1, 4, figsize=(13, 5.2))
+panels = [("pm25_ok", f"(a) Ordinary kriging (main)\nLOSO RMSE {hok.RMSE:.2f}, MAE {hok.MAE:.2f}"),
+          ("sat_pm25", f"(b) SatPM V6.GL.03, as published\nLOSO RMSE {hsat.RMSE:.2f}, MAE {hsat.MAE:.2f}"),
+          ("pm25_hybrid", f"(c) Hybrid: SatPM + kriged station residual\nLOSO RMSE {hsel.RMSE:.2f}, MAE {hsel.MAE:.2f}"),
+          ("diff", "(d) Hybrid − ordinary kriging")]
+for ax, (col, lab) in zip(axs, panels):
+    ax.set_axis_off()
+    if col == "diff":
+        im2 = ax.imshow(img(col), extent=ext, origin="lower", cmap="RdBu_r", vmin=-8, vmax=8)
+    else:
+        im = ax.imshow(img(col), extent=ext, origin="lower", cmap="YlOrRd", vmin=VMIN, vmax=26)
+    upz.boundary.plot(ax=ax, color="#555", lw=0.15)
+    ax.scatter(st.X, st.Y, s=10, c="k", marker="^")
+    ax.text(0.02, 1.0, lab, transform=ax.transAxes, fontsize=7.5, va="bottom")
+scalebar(axs[0])
+c1 = fig.colorbar(im, ax=axs[:3], orientation="horizontal", fraction=0.04, pad=0.02, shrink=0.6)
+c1.set_label("Mean PM$_{2.5}$ 2021–2025 (µg/m³; SatPM 2021–2024)")
+c2 = fig.colorbar(im2, ax=axs[3], orientation="horizontal", fraction=0.04, pad=0.02)
+c2.set_label("Difference (µg/m³)")
+save(fig, "Fig10_hybrid_satellite_comparison")
 print(sorted(p.name for p in O.iterdir()))

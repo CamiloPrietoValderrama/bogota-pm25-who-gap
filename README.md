@@ -44,6 +44,7 @@ scripts/
   04_hia.py                 attributable mortality
   05_vulnerability.py       vulnerability index, deprivation quintiles
   06_figures.py             figures 1–8
+  03b_hybrid.py             hybrid exposure model (satellite + land use), LOSO comparison
   07_sensitivity.py         exposure and RR sensitivity analyses
   08_uncertainty.py         Monte Carlo propagation (kriging simulation, RR, baseline deaths)
 data/raw/                   archived inputs (unchanged) + SOURCES.md
@@ -66,6 +67,8 @@ docs/                       methods, data dictionary, figure captions, review ch
 | Concentration index of age-standardised attributable death rate over stratum-based deprivation | 0.077 |
 | Monte Carlo, all sources (exposure, RR, baseline), vs 5 / 15 / 25 µg/m³ | 2,448 (1,913–2,995) / 456 (253–701) / 4 (0–35) |
 | Population at or above 25 µg/m³ at block level, Monte Carlo | 3.7 % (1.1–9.2) |
+| Hybrid satellite model (SatPM + kriged residual), LOSO RMSE / MAE vs ordinary kriging | 4.17 / 2.64 vs 4.36 / 2.66 µg/m³ |
+| Attributable deaths vs 5 µg/m³ with the hybrid / with SatPM as published | 2,557 / 2,784 |
 | Range across sensitivity analyses (results/tables/sensitivity.csv), vs 5 µg/m³ | 2,005–3,743 |
 
 ## Known limitations

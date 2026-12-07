@@ -62,6 +62,24 @@ Equal weights; sensitivity to weighting and to dropping each component is planne
 A social vulnerability index (components 2–4, no exposure) is reported separately from the combined
 priority index (all four).
 
+## Hybrid exposure model with satellite data (scripts/03b_hybrid.py)
+Covariates (src/bogota_pm25/covariates.py): SatPM V6.GL.03 annual PM2.5 (0.01°, mean 2021–2024,
+bilinear), which combines MODIS/MISR/VIIRS AOD with GEOS-Chem and is calibrated to ground monitors with a
+convolutional neural network; km of major roads within 500 m and of all main roads within 300 m
+(OpenStreetMap); % industrial land within 1 km (OpenStreetMap); elevation (Copernicus GLO-30).
+Candidate models, compared by leave-one-station-out (LOSO) RMSE and MAE with ordinary kriging:
+(i) SatPM as published; (ii) OLS and regression kriging on 1–3 covariates; (iii) satellite offset,
+SatPM + ordinary kriging of (station mean − SatPM) with the residual range (4–20 km) and nugget share
+(0–0.5) chosen by LOSO. ERA5 and CAMS were not used: at the annual, intra-urban scale they vary little
+across the city (CAMS ~40 km) and 19 stations cannot support more covariates.
+The satellite offset model (4 km, nugget 0.5) gave the lowest LOSO error (RMSE 4.17 vs 4.36 µg/m³, MAE 2.64
+vs 2.66; 2.14 vs 2.29 without Carvajal-Sevillana), but the gain is within the optimism of tuning on 19
+stations, and its nugget smooths the Carvajal-Sevillana peak (UPZ Carvajal 20.4 vs 24.8 µg/m³). Land-use
+covariates worsened LOSO error. Ordinary kriging, which honours every station, is kept as the main
+model; the hybrid and SatPM as published are sensitivity scenarios (sensitivity.csv) and Fig. 10.
+SatPM is calibrated with ground monitors that may include RMCAB stations, so its LOSO error is not fully
+independent.
+
 ## Block-level population weighting
 Residential units are counted per urban block (manzana) from the SDP property-stratum file (one row per
 cadastral property with a residential stratum 1–6). The block code is the first six digits of the

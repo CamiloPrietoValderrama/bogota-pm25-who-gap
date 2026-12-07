@@ -74,6 +74,10 @@ add("Without Carvajal-Sevillana", surface(X[m], Y[m], st.pm25.values[m]))
 for r in S["variogram_ranges_m"]:
     add(f"Kriging range {r/1000:g} km", surface(X, Y, st.pm25.values, rng=r))
 add("IDW, power 2", surface(X, Y, st.pm25.values, method="idw"))
+hy = pd.read_csv(path("tables") / "upz_hybrid.csv").set_index("upz_code")
+hsel = pd.read_csv(path("tables") / "hybrid_cv.csv").query("selected").model.iloc[0]
+add(f"Hybrid (03b): {hsel.split(': ', 1)[1]}", hy.pm25_hybrid)
+add("Satellite product as is (SatPM V6.GL.03)", hy.sat_pm25)
 o = S["rr_orellano_2024"]
 add("RR 1.095 (Orellano et al. 2024)", main, rr=o[0])
 add("RR 1.064 (Orellano lower)", main, rr=o[1])
