@@ -56,13 +56,14 @@ docs/                       methods, data dictionary, figure captions, review ch
 
 | Quantity | Value |
 |---|---|
-| Population-weighted mean PM2.5, 2021–2025 | 15.6 µg/m³ (UPZ range 11.4–25.0) |
-| Population above the WHO AQG (5) / national standard (25) | 100 % / 1.1 % (UPZ Carvajal, at the threshold) |
+| Population-weighted mean PM2.5, 2021–2025 | 15.6 µg/m³ (UPZ range 11.2–25.2; blocks 10.4–32.0) |
+| Population above the WHO AQG (5) / national standard (25) | 100 % / 1.9 % at block level (Carvajal, Apogeo, Timiza area) |
+| Block-level population-weighted PM2.5 by stratum 1 / 2 / 3 / 4 / 5 / 6 | 15.3 / 16.1 / 16.4 / 13.7 / 12.3 / 12.8 µg/m³ |
 | Station-days above 15 µg/m³ / above 37 µg/m³ | 41 % / 2 % |
-| Attributable deaths per year vs 5 µg/m³ | 2,464 (95 % CI 1,885–2,745; RR uncertainty only) |
-| … vs 10 / 15 (2030 national standard) / 25 (current standard) µg/m³ | 1,304 / 337 / 0 |
-| Concentration index of age-standardised attributable death rate over deprivation | 0.11 |
-| Range across sensitivity analyses (results/tables/sensitivity.csv), vs 5 µg/m³ | 2,002–3,738 |
+| Attributable deaths per year vs 5 µg/m³ | 2,467 (95 % CI 1,887–2,748; RR uncertainty only) |
+| … vs 10 / 15 (2030 national standard) / 25 (current standard) µg/m³ | 1,307 / 342 / 0 |
+| Concentration index of age-standardised attributable death rate over stratum-based deprivation | 0.077 |
+| Range across sensitivity analyses (results/tables/sensitivity.csv), vs 5 µg/m³ | 2,005–3,743 |
 
 ## Known limitations
 
@@ -81,7 +82,10 @@ docs/                       methods, data dictionary, figure captions, review ch
   every exclusion.
 * The population file covers urban UPZ only; the few rural residents of urban localities are in the
   death counts but not in the denominators.
-* Deprivation is measured at locality level (% subsidised health insurance, EM 2021).
+* Deprivation is the socio-economic stratum of residential properties (SDP), a housing-based
+  classification for utility tariffs, not a direct measure of income. Population is distributed to
+  blocks by residential units, assuming equal persons per unit within a UPZ. The top-10 of the
+  combined index is sensitive to this choice: 5 of 10 UPZ change with the locality % subsidised.
 * Rural Sumapaz is outside the urban UPZ layer; its 18 deaths per year are excluded.
 * An independent review (docs/review_2026-12-06.md) is being addressed; see the changelog in the commit history.
 

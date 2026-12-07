@@ -1,4 +1,6 @@
 outcome,CI
-PM2.5 (µg/m³),0.0314
-attributable death rate vs 5 µg/m³ (crude),0.0509
-attributable death rate vs 5 µg/m³ (age-standardised),0.1105
+PM2.5 (µg/m³),0.0249
+attributable death rate vs 5 µg/m³ (crude),-0.0335
+attributable death rate vs 5 µg/m³ (age-standardised),0.0767
+"PM2.5 (µg/m³), UPZ ranked by locality % subsidised",0.0327
+"PM2.5 (µg/m³), block-stratum level (persons ranked by stratum)",0.0192

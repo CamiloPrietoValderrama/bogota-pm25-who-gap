@@ -1,11 +1,13 @@
 scenario,pm25_popw,upz_min,upz_max,carvajal_upz,AN_cf5,AN_cf15,top10_vuln_overlap
-"Main: harmonised means, kriging 10 km, nugget 0",15.6,11.4,25.05,25.05,2463.6,336.87,10
-Available-year means (no harmonisation),15.61,11.56,24.74,24.74,2466.73,330.48,10
-Without Carvajal-Sevillana,14.93,11.35,19.17,17.12,2304.39,170.69,6
-Kriging range 4 km,15.67,12.81,21.87,21.87,2511.37,218.98,9
-Kriging range 6 km,15.62,12.1,23.69,23.69,2484.91,277.17,10
-Kriging range 20 km,15.63,10.79,25.69,25.69,2456.3,380.41,8
-"IDW, power 2",16.13,11.39,24.15,24.15,2571.54,394.15,9
-RR 1.095 (Orellano et al. 2024),15.6,11.4,25.05,25.05,2882.95,395.77,10
-RR 1.064 (Orellano lower),15.6,11.4,25.05,25.05,2002.41,272.64,10
-RR 1.127 (Orellano upper),15.6,11.4,25.05,25.05,3738.01,517.36,10
+"Main: harmonised means, kriging 10 km, nugget 0",15.63,11.25,25.15,24.84,2466.94,342.01,10
+UPZ exposure as area mean of 250 m cells,15.6,11.4,25.05,25.05,2463.6,336.87,10
+Index with locality % subsidised instead of % strata 1-2,15.63,11.25,25.15,24.84,2466.94,342.01,5
+Available-year means (no harmonisation),15.64,11.6,24.85,24.54,2470.26,335.54,10
+Without Carvajal-Sevillana,14.95,11.22,19.11,17.22,2307.08,174.81,7
+Kriging range 4 km,15.69,12.46,21.58,21.5,2511.38,222.06,7
+Kriging range 6 km,15.64,11.76,23.61,23.41,2486.77,281.3,9
+Kriging range 20 km,15.67,10.77,25.97,25.52,2460.5,385.41,10
+"IDW, power 2",16.15,11.01,24.83,23.81,2572.31,397.38,8
+RR 1.095 (Orellano et al. 2024),15.63,11.25,25.15,24.84,2886.81,401.81,10
+RR 1.064 (Orellano lower),15.63,11.25,25.15,24.84,2005.17,276.79,10
+RR 1.127 (Orellano upper),15.63,11.25,25.15,24.84,3742.88,525.28,10

@@ -39,7 +39,12 @@ AN_cf25 … AN_cf5 (central attributable deaths/year); rate_AN_cf5 (per 100,000 
 | loc_code, locality | locality | SDP |
 | pop, pop_30plus | mean population 2021–2025, total and ≥ 30 y | persons, SDP |
 | area_km2 | UPZ area | km² |
-| pm25, pm25_max | mean and max of kriged grid cells, 2021–2025 | µg/m³ |
+| pm25 | UPZ exposure used in the analysis (pm25_units by default; config exposure.upz_weighting) | µg/m³ |
+| pm25_units | residential-unit-weighted mean of kriging at block points, 2021–2025 | µg/m³ |
+| pm25_area, pm25_max | mean and max of kriged 250 m grid cells | µg/m³ |
+| units | residential properties (strata 1–6) in the UPZ's blocks | count, SDP |
+| estrato_mean | unit-weighted mean socio-economic stratum | 1–6 |
+| pct_units_e12 | % residential units in strata 1–2 | % |
 | krig_sd | mean kriging standard deviation | µg/m³ |
 | epe | effective public space | m²/inhabitant, DADEP |
 | pct_u5, pct_65plus | population share < 5 y, ≥ 65 y | % |
@@ -50,7 +55,7 @@ AN_cf25 … AN_cf5 (central attributable deaths/year); rate_AN_cf5 (per 100,000 
 | rate_AN_cf5 | AN_cf5_central per 100,000 adults ≥ 30 y | rate |
 | z_* | z-scores of the four index components | – |
 | vuln_index, vuln_rank | vulnerability index and rank (1 = most vulnerable) | – |
-| deprivation_quintile | quintile of pct_subsidised (5 = most deprived) | – |
+| deprivation_quintile | population quintile of −estrato_mean (5 = most deprived) | – |
 
 `results/tables/hia_by_upz.csv` holds every attributable-death column (all counterfactuals × RR bounds).
 
@@ -58,3 +63,7 @@ AN_cf25 … AN_cf5 (central attributable deaths/year); rate_AN_cf5 (per 100,000 
 PM25_daily.csv, PM10_daily.csv (daily means, one column per station); pm25_grid.csv (x, y in
 EPSG:3116, pm25, krig_sd, upz_code); upz_exposure.gpkg, upz_hia.gpkg, upz_final.gpkg (UPZ polygons
 with the columns above).
+
+## data/processed/blocks.csv (one row per urban block with residential units)
+block_code, estrato_block (official block stratum, 0 = not stratified), units, units_e1…units_e6,
+estrato_mean, upz_code, pm25 and krig_sd (kriging at the representative point), x, y (EPSG:3116).

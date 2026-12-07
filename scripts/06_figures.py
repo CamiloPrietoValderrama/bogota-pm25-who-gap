@@ -14,7 +14,7 @@ d = gpd.read_file(path("processed") / "upz_final.gpkg")
 upz = load_upz()
 st = pd.read_csv(T / "station_pm25_window.csv")
 NAME = dict(zip(STATIONS.column, STATIONS.name))
-SRC = "Data: RMCAB/SDA (PM$_{2.5}$), SDP population projections, SDS mortality, DADEP public space, DANE EM 2021."
+SRC = "Data: RMCAB/SDA (PM$_{2.5}$), SDP population projections and socio-economic strata, SDS mortality, DADEP public space."
 VMIN, VMAX = 10, 33
 
 
@@ -98,7 +98,7 @@ fig.text(0.02, 0.03, SRC, fontsize=6, color="#555"); scalebar(ax); save(fig, "Fi
 # Fig 6 — bivariate exposure × deprivation
 L = d.copy()
 L["e"] = pd.qcut(L.pm25, 3, labels=[0, 1, 2]).astype(int)
-L["s"] = pd.qcut(L.pct_subsidised.rank(method="first"), 3, labels=[0, 1, 2]).astype(int)
+L["s"] = pd.qcut(-L.estrato_mean, 3, labels=[0, 1, 2]).astype(int)   # deprivation: lower mean stratum
 biv = [["#e8e8e8", "#e4acac", "#c85a5a"], ["#b0d5df", "#ad9ea5", "#985356"], ["#64acbe", "#627f8c", "#574249"]]
 fig, ax = mapfig()
 L.plot(ax=ax, color=[biv[s][e] for s, e in zip(L.s, L.e)], edgecolor="white", lw=0.3)
@@ -135,4 +135,27 @@ ax.axhline(5, ls="--", color="#2e86c1", lw=1); ax.text(2019, 5.6, "WHO AQG (5)",
 ax.set_ylim(0, 40); ax.set_ylabel("Annual mean PM$_{2.5}$ (µg/m³)")
 ax.legend(frameon=False, fontsize=7, ncol=2); ax.spines[["top", "right"]].set_visible(False)
 save(fig, "Fig8_station_trends")
+# Fig 9 — population exposure by socio-economic stratum (block level)
+b = pd.read_csv(path("blocks_processed")); b = b[b.upz_code.isin(d.upz_code)]
+ppu = d.set_index("upz_code")["pop"] / b.groupby("upz_code").units.sum()
+long = pd.concat([pd.DataFrame({"estrato": k, "pop": b[f"units_e{k}"] * b.upz_code.map(ppu), "pm25": b.pm25})
+                  for k in range(1, 7)])
+bands = [0, 10, 15, 20, 25, 99]
+blab = ["<10", "10–15", "15–20", "20–25", "≥25"]
+long["band"] = pd.cut(long.pm25, bands, right=False, labels=blab)
+sh = long.pivot_table(index="estrato", columns="band", values="pop", aggfunc="sum", observed=False).fillna(0)
+popk = sh.sum(1); sh = 100 * sh.div(popk, axis=0)
+cols = ["#d4e6f1", "#f5cba7", "#e59866", "#cd6155", "#78281f"]
+keep = [i for i, c in enumerate(blab) if sh[c].sum() > 0]      # drop empty bands
+blab, cols = [blab[i] for i in keep], [cols[i] for i in keep]
+fig, ax = plt.subplots(figsize=(7, 3.6))
+left = np.zeros(len(sh))
+ylab = [f"Stratum {k}  ({popk[k]/1e6:.2f} M)" for k in sh.index]
+for c, col in zip(blab, cols):
+    ax.barh(ylab, sh[c], left=left, color=col, label=f"{c} µg/m³", edgecolor="white", lw=0.5)
+    left += sh[c].values
+ax.invert_yaxis(); ax.set_xlim(0, 100); ax.set_xlabel("% of residents (block-level 2021–2025 mean PM$_{2.5}$)")
+ax.legend(ncol=5, frameon=False, fontsize=7, loc="lower center", bbox_to_anchor=(0.45, 1.0))
+ax.spines[["top", "right"]].set_visible(False)
+save(fig, "Fig9_exposure_by_stratum")
 print(sorted(p.name for p in O.iterdir()))

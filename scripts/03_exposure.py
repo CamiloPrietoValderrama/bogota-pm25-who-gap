@@ -8,7 +8,7 @@ Outputs
 import _bootstrap  # noqa: F401
 import numpy as np, pandas as pd, geopandas as gpd
 from pykrige.ok import OrdinaryKriging
-from bogota_pm25.common import CFG, load_population, load_upz, path, wmean
+from bogota_pm25.common import CFG, load_blocks, load_population, load_upz, path, wmean
 
 E = CFG["exposure"]
 st = pd.read_csv(path("tables") / "station_pm25_window.csv")
@@ -75,9 +75,28 @@ grid = gpd.sjoin(grid, upz[["upz_code", "geometry"]], predicate="within", how="l
 grid.drop(columns="geometry").round(3).to_csv(path("processed") / "pm25_grid.csv", index=False)
 
 g = grid.dropna(subset=["upz_code"]).groupby("upz_code").agg(
-    pm25=("pm25", "mean"), pm25_max=("pm25", "max"), krig_sd=("krig_sd", "mean"), n_cells=("pm25", "size")).reset_index()
+    pm25_area=("pm25", "mean"), pm25_max=("pm25", "max"), krig_sd=("krig_sd", "mean"), n_cells=("pm25", "size")).reset_index()
+
+# Block-level exposure: kriging evaluated at each block's representative point, weighted by residential units.
+b = load_blocks()
+print(f"\nResidential units linked to blocks: {b.units.sum():,} of {b.attrs['units_total']:,} "
+      f"({100*b.units.sum()/b.attrs['units_total']:.1f} %)")
+b = gpd.sjoin(b, upz[["upz_code", "geometry"]], predicate="within", how="left").drop(columns="index_right")
+bz, bs = ok_model(X, Y, Z).execute("points", b.geometry.x.values, b.geometry.y.values)
+b["pm25"], b["krig_sd"] = np.asarray(bz), np.sqrt(np.asarray(bs))
+b = b[b.upz_code.notna() & (b.units > 0)].copy()
+b["upz_code"] = b.upz_code.astype(int)
+b.drop(columns="geometry").assign(x=b.geometry.x.round(1), y=b.geometry.y.round(1)).round(4).to_csv(
+    path("blocks_processed"), index=False)
+bu = b.groupby("upz_code").apply(lambda t: pd.Series({
+    "pm25_units": wmean(t.pm25, t.units), "units": t.units.sum(), "n_blocks": len(t),
+    "estrato_mean": wmean(t.estrato_mean, t.units),
+    "pct_units_e12": 100 * (t.units_e1.sum() + t.units_e2.sum()) / t.units.sum()}), include_groups=False).reset_index()
+g = g.merge(bu, on="upz_code", how="left")
+g["pm25"] = g.pm25_units.fillna(g.pm25_area) if E["upz_weighting"] == "residential_units" else g.pm25_area
 d = upz.merge(g, on="upz_code").merge(load_population(), on="upz_code", how="left")
 d = d[d["pop"].notna() & (d["pop"] > 0)].copy()
+assert d.units.notna().all(), "UPZ with population but no residential blocks"
 d["area_km2"] = d.area / 1e6
 d.to_file(path("processed") / "upz_exposure.gpkg")
 
@@ -86,3 +105,12 @@ print(f"\nUPZ: {len(d)}  population: {W.sum()/1e6:.2f} M")
 print(f"Population-weighted PM2.5: {wmean(d.pm25, W):.2f} µg/m³ (UPZ range {d.pm25.min():.1f}–{d.pm25.max():.1f})")
 for t in [5, 10, 15, 25]:
     print(f"  % population in UPZ with mean > {t}: {100*W[d.pm25 > t].sum()/W.sum():.1f}")
+# Population distributed to blocks in proportion to residential units within each UPZ
+b = b[b.upz_code.isin(d.upz_code)].copy()
+b["pop"] = b.units / b.upz_code.map(b.groupby("upz_code").units.sum()) * b.upz_code.map(d.set_index("upz_code")["pop"])
+print(f"Block-level population-weighted PM2.5: {wmean(b.pm25, b['pop']):.2f} µg/m³ "
+      f"(block range {b.pm25.min():.1f}–{b.pm25.max():.1f})")
+for t in [15, 20, 25]:
+    print(f"  % population in blocks with mean > {t}: {100*b['pop'][b.pm25 > t].sum()/b['pop'].sum():.1f}")
+print(f"Area vs unit-weighted UPZ PM2.5: mean |diff| {np.abs(d.pm25_units - d.pm25_area).mean():.2f}, "
+      f"max {np.abs(d.pm25_units - d.pm25_area).max():.2f} µg/m³")

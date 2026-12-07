@@ -141,3 +141,34 @@ def zscore(s: pd.Series) -> pd.Series:
 
 def wmean(x, w) -> float:
     return float(np.average(x, weights=w))
+
+
+def load_blocks() -> gpd.GeoDataFrame:
+    """Urban blocks (manzanas) with residential units and socio-economic stratum (SDP, 2025).
+
+    Residential units = cadastral properties with a residential stratum 1–6 in the SDP
+    property-stratum file (one row per property). Lot code = sector(6) + '0' + block(2) + lot(3),
+    so the block code is lot[:6] + lot[7:9]. Returns block representative points in the analysis CRS
+    with: block_code, estrato_block (official block stratum, 0 = not stratified),
+    units, estrato_mean (unit-weighted), units_e1..units_e6.
+    """
+    with zipfile.ZipFile(path("properties_zip")) as z, z.open(CFG["paths"]["properties_member"]) as f:
+        p = pd.read_csv(f, sep=";", dtype={"ESoCLote": str, "ESoChip": str, "ESoEstrato": int},
+                        encoding="utf-8-sig")
+    assert p.ESoCLote.str.len().eq(12).all() and p.ESoCLote.str[6].eq("0").all(), "unexpected lot code format"
+    p = p[p.ESoEstrato.between(1, 6)]
+    p["block_code"] = p.ESoCLote.str[:6] + p.ESoCLote.str[7:9]
+    u = pd.crosstab(p.block_code, p.ESoEstrato).reindex(columns=range(1, 7), fill_value=0)
+    u.columns = [f"units_e{c}" for c in u.columns]
+    u["units"] = u.sum(axis=1)
+    u["estrato_mean"] = sum(c * u[f"units_e{c}"] for c in range(1, 7)) / u.units
+    b = gpd.read_file(path("blocks"), columns=["CODIGO_MANZANA", "ESTRATO"])
+    b = b.rename(columns={"CODIGO_MANZANA": "block_code", "ESTRATO": "estrato_block"})
+    b["geometry"] = b.geometry.representative_point()
+    b = b.to_crs(CFG["exposure"]["crs"]).merge(u.reset_index(), on="block_code", how="left")
+    b.attrs["units_unmatched"] = int(u.units[~u.index.isin(b.block_code)].sum())
+    b.attrs["units_total"] = int(u.units.sum())
+    for c in [*u.columns]:
+        if c != "estrato_mean":
+            b[c] = b[c].fillna(0).astype(int)
+    return b

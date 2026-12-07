@@ -48,15 +48,27 @@ Mean of the z-scores of four UPZ indicators (higher = more vulnerable):
 1. PM2.5 exposure;
 2. % population aged < 5 or ≥ 65 y (SDP projections, mean 2021–2025);
 3. public-space deficit, −ln(1 + effective public space, m²/inhabitant) (DADEP);
-4. % population in the subsidised health-insurance regime (locality, Encuesta Multipropósito 2021).
+4. % residential units in socio-economic strata 1–2 (SDP property-stratum file, aggregated from blocks to UPZ).
+   Sensitivity: locality % in the subsidised health-insurance regime (Encuesta Multipropósito 2021).
 
 Equal weights; sensitivity to weighting and to dropping each component is planned.
 
 A social vulnerability index (components 2–4, no exposure) is reported separately from the combined
 priority index (all four).
 
+## Block-level population weighting
+Residential units are counted per urban block (manzana) from the SDP property-stratum file (one row per
+cadastral property with a residential stratum 1–6). The block code is the first six digits of the
+12-digit lot code plus digits 8–9 (lot = sector(6) + '0' + block(2) + lot(3)); 97.4 % of residential
+units (1,978,061 of 2,031,843) link to one of the 44,260 SDP block polygons, and 99.9 % of linked units
+fall inside the urban UPZ layer after reprojection from the local "CarMAGBOG" plane to EPSG:3116.
+Kriging is evaluated at each block's representative point. The UPZ exposure is the unit-weighted mean
+over its blocks (`exposure.upz_weighting`; the area mean of 250 m cells is a sensitivity scenario).
+UPZ population is distributed to blocks, and within blocks to strata, in proportion to residential
+units, which assumes equal persons per unit within a UPZ.
+
 ## Deprivation gradient
-UPZ are ranked by component 4 using population-weighted fractional ranks; ties (UPZ in the same
-locality) share a rank and a quintile, so quintiles hold unequal populations. For each quintile we
+UPZ are ranked by the unit-weighted mean socio-economic stratum (lower = more deprived) using
+population-weighted fractional ranks; tied values share a rank and a quintile. For each quintile we
 report population-weighted PM2.5 and crude and age-standardised attributable death rates, and we
 compute population-weighted concentration indices (results/tables/concentration_indices.csv).

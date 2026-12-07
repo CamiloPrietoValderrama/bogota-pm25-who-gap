@@ -10,6 +10,10 @@ paths:
   upz_zip: data/raw/public_space/upz_indicador_espacio_publico_geojson.zip
   upz_member: JSON/IndUPZ.json
   mortality: data/raw/mortality/SDS_mortalidad_causa_localidad_2005_2025.csv
+  blocks: data/raw/stratification/manzanaestratificacion.gpkg
+  properties_zip: data/raw/stratification/esoc.zip
+  properties_member: Esoc.csv
+  blocks_processed: data/processed/blocks.csv
 
 period:
   record_start: 2019
@@ -39,6 +43,7 @@ exposure:
   cv_ranges_m: [1000, 2000, 4000, 6000, 8000, 10000, 15000, 20000]
   cv_nuggets: [0, 0.2]
   idw_powers: [1, 2, 3]
+  upz_weighting: residential_units  # residential_units (block-level, SDP) | area (mean of 250 m cells)
 
 hia:
   rr_per_10: 1.08         # natural mortality, adults >= 30 y (Chen & Hoek 2020, WHO 2021 AQG)
@@ -51,7 +56,12 @@ hia:
 sensitivity:
   rr_orellano_2024: [1.095, 1.064, 1.127]   # Orellano et al. 2024, Int J Public Health 69:1607683
   variogram_ranges_m: [4000, 6000, 20000]
+  # alternative social-deprivation component for the index: locality % subsidised (EM 2021)
+  alt_deprivation_component: pct_subsidised
 
 vulnerability:
   # equal-weight mean of z-scores; sign so that higher = more vulnerable
-  components: [pm25, pct_dependent_age, public_space_deficit, pct_subsidised]
+  components: [pm25, pct_dependent_age, public_space_deficit, pct_units_e12]
+  # deprivation ranking for quintiles and concentration indices:
+  # estrato (unit-weighted mean stratum of residential properties, UPZ level) | subsidised (locality level)
+  deprivation: estrato

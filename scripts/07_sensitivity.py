@@ -1,4 +1,4 @@
-"""07 — Sensitivity of exposure and burden to modelling choices (review items 3, 5, 6, 9).
+"""07 — Sensitivity of exposure and burden to modelling choices (review items 3, 5, 6, 7, 9).
 
 Each scenario rebuilds the UPZ exposure and recomputes attributable deaths with the same
 baseline deaths (D0 from 04_hia). Output: results/tables/sensitivity.csv
@@ -20,19 +20,28 @@ xs, ys = np.arange(xmin, xmax, E["grid_m"]), np.arange(ymin, ymax, E["grid_m"])
 GX, GY = np.meshgrid(xs, ys)
 pts = gpd.GeoDataFrame(geometry=gpd.points_from_xy(GX.ravel(), GY.ravel()), crs=E["crs"])
 cell_upz = gpd.sjoin(pts, upz[["upz_code", "geometry"]], predicate="within", how="left").upz_code.values
+blk = pd.read_csv(path("blocks_processed"))
 
 
-def surface(x, y, z, method="kriging", rng=R0, nug=N0, p=2):
+def surface(x, y, z, method="kriging", rng=R0, nug=N0, p=2, weighting=E["upz_weighting"]):
+    """UPZ exposure: mean of 250 m cells (area) or residential-unit-weighted mean over blocks."""
+    if weighting == "area":
+        px, py = GX.ravel(), GY.ravel()
+    else:
+        px, py = blk.x.values, blk.y.values
     if method == "kriging":
         v = np.var(z, ddof=1)
         zz, _ = OrdinaryKriging(x, y, z, variogram_model="exponential",
-                                variogram_parameters={"sill": v, "range": rng, "nugget": v * nug}).execute("grid", xs, ys)
-        zz = np.asarray(zz).ravel()
+                                variogram_parameters={"sill": v, "range": rng, "nugget": v * nug}).execute("points", px, py)
+        zz = np.asarray(zz)
     else:
-        dist = np.hypot(GX.ravel()[:, None] - x[None], GY.ravel()[:, None] - y[None]) + 1.0
+        dist = np.hypot(px[:, None] - x[None], py[:, None] - y[None]) + 1.0
         w = 1 / dist ** p
         zz = (w * z).sum(1) / w.sum(1)
-    return pd.Series(zz).groupby(cell_upz).mean()
+    if weighting == "area":
+        return pd.Series(zz).groupby(cell_upz).mean()
+    return (pd.Series(zz * blk.units.values).groupby(blk.upz_code.values).sum()
+            / blk.groupby("upz_code").units.sum())
 
 
 def burden(pm, rr=H["rr_per_10"], cf=5):
@@ -42,11 +51,12 @@ def burden(pm, rr=H["rr_per_10"], cf=5):
 
 top0 = set(d.nsmallest(10, "vuln_rank").upz_code)
 rows = []
-def add(name, pm, rr=H["rr_per_10"]):
+SOC = [c for c in CFG["vulnerability"]["components"] if c != "pm25"]
+def add(name, pm, rr=H["rr_per_10"], soc=SOC):
     an5, c = burden(pm, rr, 5); an15, _ = burden(pm, rr, 15)
     # top-10 of the combined index recomputed with this exposure
     z = lambda s: (s - s.mean()) / s.std()
-    vi = (z(c) + d.z_pct_dependent_age + d.z_public_space_deficit + d.z_pct_subsidised) / 4
+    vi = (z(c) + sum(d[f"z_{k}"] for k in soc)) / (1 + len(soc))
     top = set(d.upz_code[vi.rank(ascending=False) <= 10])
     rows.append({"scenario": name, "pm25_popw": wmean(c, d["pop"]), "upz_min": c.min(), "upz_max": c.max(),
                  "carvajal_upz": float(c[d.upz_name.str.upper() == "CARVAJAL"].iloc[0]),
@@ -55,6 +65,9 @@ def add(name, pm, rr=H["rr_per_10"]):
 X, Y = st.X.values, st.Y.values
 main = surface(X, Y, st.pm25.values)
 add(f"Main: harmonised means, kriging {R0/1000:g} km, nugget {N0:g}", main)
+add("UPZ exposure as area mean of 250 m cells", surface(X, Y, st.pm25.values, weighting="area"))
+alt = [S["alt_deprivation_component"] if k == "pct_units_e12" else k for k in SOC]
+add("Index with locality % subsidised instead of % strata 1-2", main, soc=alt)
 add("Available-year means (no harmonisation)", surface(X, Y, st.pm25_available.values))
 m = st.code != "CSE"
 add("Without Carvajal-Sevillana", surface(X[m], Y[m], st.pm25.values[m]))
