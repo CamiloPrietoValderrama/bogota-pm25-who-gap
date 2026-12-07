@@ -38,7 +38,21 @@ annual.round(3).to_csv(path("tables") / "station_annual_2019_2025.csv", index=Fa
 
 w = annual[(annual.pollutant == "PM25") & annual.year.between(P["window_start"], P["window_end"])]
 v = w[w.valid_year]
-st = v.groupby("station").agg(pm25=("mean", "mean"), n_valid_years=("year", "count")).reset_index()
+st = v.groupby("station").agg(pm25_available=("mean", "mean"), n_valid_years=("year", "count")).reset_index()
+# Harmonised window mean: additive station + year model fitted to valid station-years,
+# so every station represents the same five years (review item 3).
+S_, Y_ = sorted(v.station.unique()), sorted(v.year.unique())
+Xd = np.zeros((len(v), len(S_) + len(Y_) - 1))
+for k, (s_, y_) in enumerate(zip(v.station, v.year)):
+    Xd[k, S_.index(s_)] = 1
+    if y_ != Y_[0]:
+        Xd[k, len(S_) + Y_.index(y_) - 1] = 1
+coef, *_ = np.linalg.lstsq(Xd, v["mean"].values, rcond=None)
+year_eff = np.r_[0, coef[len(S_):]]
+st["pm25_harmonised"] = st.station.map(dict(zip(S_, coef[:len(S_)] + year_eff.mean())))
+st["pm25"] = st[f"pm25_{CFG['exposure']['station_mean']}"]
+print("Year effects (µg/m³, relative to first year):", dict(zip(Y_, year_eff.round(2))),
+      " residual SD:", round(float((v["mean"].values - Xd @ coef).std(ddof=len(coef))), 2))
 st = station_points().drop(columns="geometry").merge(st, left_on="column", right_on="station")
 st["years_missing"] = st.column.map(lambda c: ",".join(str(y) for y in w[(w.station == c) & ~w.valid_year].year))
 st.drop(columns="station").round(4).to_csv(path("tables") / "station_pm25_window.csv", index=False)
@@ -54,5 +68,5 @@ ex.index.name = "station"
 ex.sort_values("pct_gt_15").round(2).to_csv(path("tables") / "daily_exceedance_window.csv")
 net = d.stack()
 print(f"Stations with a window mean: {len(st)}")
-print(st.sort_values("pm25", ascending=False)[["code", "pm25", "n_valid_years", "years_missing"]].round(1).to_string(index=False))
+print(st.sort_values("pm25", ascending=False)[["code", "pm25_available", "pm25_harmonised", "n_valid_years", "years_missing"]].round(1).to_string(index=False))
 print(f"Network station-days >15: {100*(net>15).mean():.1f}%  >37: {100*(net>37).mean():.1f}%")

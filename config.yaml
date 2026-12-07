@@ -32,10 +32,11 @@ standards:                # µg/m³
 exposure:
   crs: 3116               # MAGNA-SIRGAS / Colombia Bogotá
   grid_m: 250
+  station_mean: harmonised  # harmonised (station + year additive model) | available (mean of valid years)
   variogram_model: exponential
-  variogram_range_m: 6000 # fixed; automatic fitting collapsed to a flat surface (n = 19)
-  variogram_nugget: 0     # sill = sample variance of station means
-  cv_ranges_m: [2000, 4000, 6000]
+  variogram_range_m: auto # auto = the (range, nugget) pair with the lowest LOSO RMSE in the grid below
+  variogram_nugget: auto   # sill = sample variance of station means; nugget = share of the sill
+  cv_ranges_m: [1000, 2000, 4000, 6000, 8000, 10000, 15000, 20000]
   cv_nuggets: [0, 0.2]
   idw_powers: [1, 2, 3]
 
@@ -46,6 +47,10 @@ hia:
   counterfactuals: [25, 15, 10, 5]   # national now (= WHO IT-2), national 2030 (= IT-3), IT-4, AQG
   baseline_years: [2022, 2023, 2024]  # 2020–2021 excluded (COVID-19 excess mortality)
   min_age: 30
+
+sensitivity:
+  rr_orellano_2024: [1.095, 1.064, 1.127]   # Orellano et al. 2024, Int J Public Health 69:1607683
+  variogram_ranges_m: [4000, 6000, 20000]
 
 vulnerability:
   # equal-weight mean of z-scores; sign so that higher = more vulnerable

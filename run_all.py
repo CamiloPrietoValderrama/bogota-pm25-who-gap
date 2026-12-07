@@ -2,7 +2,7 @@
 import subprocess, sys, time
 from pathlib import Path
 
-steps = ["00_check_inputs", "02_qc", "03_exposure", "04_hia", "05_vulnerability", "06_figures"]
+steps = ["00_check_inputs", "02_qc", "03_exposure", "04_hia", "05_vulnerability", "06_figures", "07_sensitivity"]
 if "--skip-check" in sys.argv:
     steps.remove("00_check_inputs")
 here = Path(__file__).parent / "scripts"

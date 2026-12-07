@@ -15,7 +15,9 @@ st = pd.read_csv(path("tables") / "station_pm25_window.csv")
 X, Y, Z = st.X.values, st.Y.values, st.pm25.values
 
 
-def ok_model(x, y, z, rng=E["variogram_range_m"], nug=E["variogram_nugget"]):
+def ok_model(x, y, z, rng=None, nug=None):
+    rng = RANGE if rng is None else rng
+    nug = NUGGET if nug is None else nug
     # PyKrige's "sill" is the TOTAL sill (partial sill = sill - nugget); nug = nugget share of the total.
     v = np.var(z, ddof=1)                     # sample variance, as stated in the methods
     return OrdinaryKriging(x, y, z, variogram_model=E["variogram_model"],
@@ -43,14 +45,22 @@ cv = []
 for rng in E["cv_ranges_m"]:
     for nug in E["cv_nuggets"]:
         f = lambda x, y, z, gx, gy, r=rng, n=nug: ok_model(x, y, z, r, n).execute("points", gx, gy)[0][0]
-        cv.append(("kriging_exponential", f"range={rng};nugget={nug}", *loso(f), *loso(f, "CSE")))
+        cv.append(("kriging_exponential", f"range={rng};nugget={nug:g}", *loso(f), *loso(f, "CSE")))
 for p in E["idw_powers"]:
     f = lambda x, y, z, gx, gy, p=p: idw(x, y, z, gx, gy, p)[0]
     cv.append(("idw", f"power={p}", *loso(f), *loso(f, "CSE")))
 f = lambda x, y, z, gx, gy: z.mean()
 cv.append(("global_mean", "-", *loso(f), *loso(f, "CSE")))
 cv = pd.DataFrame(cv, columns=["method", "parameters", "rmse", "mae", "rmse_excl_CSE", "mae_excl_CSE"])
+kr = cv[cv.method == "kriging_exponential"].copy()
+kr["range_m"] = kr.parameters.str.extract(r"range=(\d+)")[0].astype(int)
+kr["nugget"] = kr.parameters.str.extract(r"nugget=([\d.]+)")[0].astype(float)
+best = kr.loc[kr.rmse.idxmin()]
+RANGE = int(best.range_m) if E["variogram_range_m"] == "auto" else E["variogram_range_m"]
+NUGGET = float(best.nugget) if E["variogram_nugget"] == "auto" else E["variogram_nugget"]
+cv["selected"] = cv.parameters == f"range={RANGE};nugget={NUGGET:g}"
 cv.round(3).to_csv(path("tables") / "kriging_cv.csv", index=False)
+print(f"Selected variogram: range {RANGE} m, nugget share {NUGGET:g}")
 print(cv.round(2).to_string(index=False))
 
 upz = load_upz()

@@ -1,4 +1,4 @@
 outcome,CI
-PM2.5 (µg/m³),0.0235
-attributable death rate vs 5 µg/m³ (crude),0.0381
-attributable death rate vs 5 µg/m³ (age-standardised),0.1004
+PM2.5 (µg/m³),0.0314
+attributable death rate vs 5 µg/m³ (crude),0.0509
+attributable death rate vs 5 µg/m³ (age-standardised),0.1105

@@ -57,8 +57,7 @@ xs, ys = np.sort(g.x.unique()), np.sort(g.y.unique())
 Zg = g.pivot(index="y", columns="x", values="pm25").reindex(index=ys, columns=xs).values
 inside = g.assign(i=g.upz_code.notna()).pivot(index="y", columns="x", values="i").reindex(index=ys, columns=xs).values.astype(bool)
 cv = pd.read_csv(T / "kriging_cv.csv")
-sel = cv[(cv.method == "kriging_exponential") &
-         (cv.parameters == f"range={CFG['exposure']['variogram_range_m']};nugget={CFG['exposure']['variogram_nugget']}")].iloc[0]
+sel = cv[cv.selected].iloc[0]
 fig, ax = mapfig()
 im = ax.imshow(np.ma.masked_where(~inside, Zg), origin="lower", extent=[xs[0], xs[-1], ys[0], ys[-1]],
                cmap="YlOrRd", vmin=VMIN, vmax=VMAX)
