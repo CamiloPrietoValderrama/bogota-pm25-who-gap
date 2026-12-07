@@ -39,8 +39,14 @@ AN = D₀ · [1 − exp(−β · max(C − C_cf, 0))], β = ln(RR)/10.
   Locality × sex × 5-year age rates are applied to each UPZ's population by age and sex
   (D₀,u = Σ r_l,a,s · P_u,a,s). Unknown sex is redistributed within locality × age.
 * Age-standardised attributable rates use the urban population of Bogotá ≥ 30 y (2022–2024) as standard.
-* Uncertainty: currently from the RR confidence interval only (exposure uncertainty to be added
-  by Monte Carlo propagation of the kriging variance).
+* Uncertainty (scripts/08_uncertainty.py, 1,000 Monte Carlo iterations, fixed seed): (1) exposure by
+  Gaussian conditional simulation of the ordinary-kriging field, with the exact OK posterior covariance
+  on a 1 km grid around residential blocks and the simulated residual added to the kriging mean at each
+  block; (2) log RR ~ Normal, SE from the 95 % CI; (3) baseline deaths ~ Poisson(3-year total)/3 by UPZ.
+  The sources are drawn independently and reported alone and combined. Station means are treated as
+  known; their uncertainty is covered by the sensitivity analyses. Because the threshold function is
+  convex, exposure uncertainty raises the expected burden above high counterfactuals (15 and 25 µg/m³)
+  relative to the plug-in estimate from the smooth kriging mean.
 
 ## Vulnerability index
 Mean of the z-scores of four UPZ indicators (higher = more vulnerable):

@@ -59,6 +59,12 @@ sensitivity:
   # alternative social-deprivation component for the index: locality % subsidised (EM 2021)
   alt_deprivation_component: pct_subsidised
 
+uncertainty:
+  n_sim: 1000
+  seed: 20261207
+  sim_grid_m: 1000     # residual field simulated on this grid, added to the kriging mean at each block
+  # RR drawn log-normal from the central estimate and 95 % CI; baseline deaths Poisson (3-year total / 3)
+
 vulnerability:
   # equal-weight mean of z-scores; sign so that higher = more vulnerable
   components: [pm25, pct_dependent_age, public_space_deficit, pct_units_e12]

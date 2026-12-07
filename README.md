@@ -45,6 +45,7 @@ scripts/
   05_vulnerability.py       vulnerability index, deprivation quintiles
   06_figures.py             figures 1–8
   07_sensitivity.py         exposure and RR sensitivity analyses
+  08_uncertainty.py         Monte Carlo propagation (kriging simulation, RR, baseline deaths)
 data/raw/                   archived inputs (unchanged) + SOURCES.md
 data/processed/             intermediate files (regenerated)
 results/tables/             output tables (regenerated)
@@ -63,6 +64,8 @@ docs/                       methods, data dictionary, figure captions, review ch
 | Attributable deaths per year vs 5 µg/m³ | 2,467 (95 % CI 1,887–2,748; RR uncertainty only) |
 | … vs 10 / 15 (2030 national standard) / 25 (current standard) µg/m³ | 1,307 / 342 / 0 |
 | Concentration index of age-standardised attributable death rate over stratum-based deprivation | 0.077 |
+| Monte Carlo, all sources (exposure, RR, baseline), vs 5 / 15 / 25 µg/m³ | 2,448 (1,913–2,995) / 456 (253–701) / 4 (0–35) |
+| Population at or above 25 µg/m³ at block level, Monte Carlo | 3.7 % (1.1–9.2) |
 | Range across sensitivity analyses (results/tables/sensitivity.csv), vs 5 µg/m³ | 2,005–3,743 |
 
 ## Known limitations
