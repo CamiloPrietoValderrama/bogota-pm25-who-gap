@@ -24,7 +24,8 @@ completeness:
 standards:                # µg/m³
   who_aqg_annual: 5
   who_aqg_24h: 15
-  national_annual: 25     # Resolución 2254 de 2017
+  national_annual: 25     # Resolución 2254 de 2017, in force 2018–2029
+  national_annual_2030: 15  # Resolución 2254 de 2017, from 1 January 2030
   national_24h: 37
   extra_24h_thresholds: [45, 75]
 
@@ -42,7 +43,7 @@ hia:
   rr_per_10: 1.08         # natural mortality, adults >= 30 y (Chen & Hoek 2020, WHO 2021 AQG)
   rr_low: 1.06
   rr_high: 1.09
-  counterfactuals: [25, 15, 10, 5]
+  counterfactuals: [25, 15, 10, 5]   # national now (= WHO IT-2), national 2030 (= IT-3), IT-4, AQG
   baseline_years: [2022, 2023, 2024]  # 2020–2021 excluded (COVID-19 excess mortality)
   min_age: 30
 

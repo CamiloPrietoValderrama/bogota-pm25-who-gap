@@ -16,6 +16,9 @@ thr = [S["who_aqg_24h"], S["national_24h"], *S["extra_24h_thresholds"]]
 annual = []
 for pol in ["PM25", "PM10"]:
     h = load_hourly(pol)
+    full = pd.date_range(f"{P['record_start']}-01-01", f"{P['record_end']}-12-31 23:00", freq="h")
+    assert h.index.is_unique, "duplicate hourly timestamps"
+    h = h.reindex(full)                       # expected calendar hours are the completeness denominator
     n = h.resample("D").count()
     daily = h.resample("D").mean().where(n >= C["min_hours_per_day"])
     daily.to_csv(path("processed") / f"{pol}_daily.csv")

@@ -58,8 +58,9 @@ docs/                       methods, data dictionary, figure captions, review ch
 | Population-weighted mean PM2.5, 2021–2025 | 15.6 µg/m³ (UPZ range 12.4–23.4) |
 | Population above the WHO AQG (5) / national standard (25) | 100 % / 0 % |
 | Station-days above 15 µg/m³ / above 37 µg/m³ | 41 % / 2 % |
-| Attributable deaths per year vs 5 µg/m³ | 2,482 (95 % CI 1,898–2,766) |
-| … vs 10 / 15 / 25 µg/m³ | 1,323 / 259 / 0 |
+| Attributable deaths per year vs 5 µg/m³ | 2,486 (95 % CI 1,901–2,769; RR uncertainty only) |
+| … vs 10 / 15 (2030 national standard) / 25 (current standard) µg/m³ | 1,327 / 272 / 0 |
+| Concentration index of age-standardised attributable death rate over deprivation | 0.10 |
 
 ## Known limitations
 
@@ -69,11 +70,16 @@ docs/                       methods, data dictionary, figure captions, review ch
   least well-observed area of the city.
 * Kriging is driven by 19 stations; the variogram is fixed (range 6 km, no nugget) because automatic
   fitting with n = 19 collapsed to a flat surface. Cross-validation RMSE is 4.3 µg/m³ (2.1 without CSE).
-* Mortality is published by locality, not UPZ. Baseline deaths are allocated to UPZ in proportion
-  to their population ≥ 30 y, so UPZ differences in attributable deaths reflect exposure and age
-  structure, not UPZ-specific baseline rates.
+* Mortality is published by locality, not UPZ. Baseline deaths are allocated to UPZ with locality
+  age- and sex-specific rates, so within a locality UPZ differ by age–sex structure and exposure,
+  not by UPZ-specific rates. Natural causes come from an exact crosswalk of the PAHO 6/67 labels
+  (`data/reference/cause_crosswalk_667.csv`); `results/tables/mortality_reconciliation.csv` traces
+  every exclusion.
+* The population file covers urban UPZ only; the few rural residents of urban localities are in the
+  death counts but not in the denominators.
 * Deprivation is measured at locality level (% subsidised health insurance, EM 2021).
-* Rural Sumapaz is outside the urban UPZ layer; its 17 deaths per year are excluded from the UPZ totals.
+* Rural Sumapaz is outside the urban UPZ layer; its 18 deaths per year are excluded.
+* An independent review (docs/review_2026-12-06.md) is being addressed; see the changelog in the commit history.
 
 ## Licences
 

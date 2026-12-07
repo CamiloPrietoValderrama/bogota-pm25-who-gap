@@ -1,0 +1,9 @@
+item,deaths_per_year
+"all deaths, baseline years (per year)",36816.7
+  of which external cause,3269.7
+  of which unknown cause,0.7
+natural deaths with unknown age (dropped),0.0
+"natural deaths ≥30 y, all localities",32132.7
+  of which residence locality unknown (dropped),90.7
+"  of which Sumapaz (rural, outside UPZ layer)",17.7
+allocated to the 112 urban UPZ,32024.3

@@ -31,11 +31,14 @@ underpinning the WHO 2021 AQG).
 AN = D₀ · [1 − exp(−β · max(C − C_cf, 0))], β = ln(RR)/10.
 
 * C: UPZ mean PM2.5 2021–2025.
-* C_cf: 25 (national standard = WHO IT-2), 15 (IT-3), 10 (IT-4), 5 µg/m³ (AQG).
-* D₀: mean annual natural deaths at age ≥ 30 in 2022–2024 by locality (SDS). Natural deaths are
-  all deaths except external causes (injuries, violence, poisoning, complications of medical care),
-  identified in the 6/67 cause list. 2020–2021 are excluded because of COVID-19 excess mortality.
-  Locality deaths are allocated to UPZ by population ≥ 30 y.
+* C_cf: 25 (current national annual standard = WHO IT-2), 15 (national standard from 2030 under Res. 2254/2017 = WHO IT-3), 10 (IT-4), 5 µg/m³ (AQG).
+* Sensitivity (planned): RR 1.095 (1.064–1.127), Orellano et al. 2024, Int J Public Health 69:1607683.
+* D₀: natural deaths at age ≥ 30, mean of 2022–2024 (SDS; 2020–2021 excluded because of COVID-19
+  excess mortality). Natural = every PAHO 6/67 group except external causes, by an exact label
+  crosswalk (data/reference/cause_crosswalk_667.csv); missing causes are excluded and reported.
+  Locality × sex × 5-year age rates are applied to each UPZ's population by age and sex
+  (D₀,u = Σ r_l,a,s · P_u,a,s). Unknown sex is redistributed within locality × age.
+* Age-standardised attributable rates use the urban population of Bogotá ≥ 30 y (2022–2024) as standard.
 * Uncertainty: currently from the RR confidence interval only (exposure uncertainty to be added
   by Monte Carlo propagation of the kriging variance).
 
@@ -49,6 +52,11 @@ Mean of the z-scores of four UPZ indicators (higher = more vulnerable):
 
 Equal weights; sensitivity to weighting and to dropping each component is planned.
 
+A social vulnerability index (components 2–4, no exposure) is reported separately from the combined
+priority index (all four).
+
 ## Deprivation gradient
-UPZ are grouped into quintiles of component 4. For each quintile we report population-weighted
-PM2.5 and the attributable death rate vs 5 µg/m³.
+UPZ are ranked by component 4 using population-weighted fractional ranks; ties (UPZ in the same
+locality) share a rank and a quintile, so quintiles hold unequal populations. For each quintile we
+report population-weighted PM2.5 and crude and age-standardised attributable death rates, and we
+compute population-weighted concentration indices (results/tables/concentration_indices.csv).

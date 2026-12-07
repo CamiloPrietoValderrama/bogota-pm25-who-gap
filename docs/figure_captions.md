@@ -11,14 +11,14 @@ variogram, 6 km range). Labels give station code and mean (µg/m³). Leave-one-s
 24-h guideline (15 µg/m³) and above the Colombian 24-h standard (37 µg/m³), by station.
 
 **Fig. 4.** Annual natural deaths among adults ≥ 30 y attributable to PM2.5 above the WHO AQG (5 µg/m³),
-per 100,000 adults ≥ 30 y, by UPZ.
+per 100,000 adults ≥ 30 y, age- and sex-standardised to the urban population of Bogotá ≥ 30 y, by UPZ.
 
 **Fig. 5.** Vulnerability index by UPZ (mean z-score of PM2.5 exposure, % population < 5 or ≥ 65 y,
 public-space deficit and % in the subsidised health-insurance regime). The eight highest-ranked UPZ are labelled.
 
 **Fig. 6.** Bivariate map of PM2.5 exposure and socioeconomic deprivation (tertiles of each).
 
-**Fig. 7.** Annual natural deaths (≥ 30 y) attributable to PM2.5 for four counterfactual concentrations.
+**Fig. 7.** Annual natural deaths (≥ 30 y) attributable to PM2.5 for four counterfactual concentrations: the current national annual standard (25 µg/m³ = WHO IT-2), the 2030 national standard (15 µg/m³ = WHO IT-3), WHO IT-4 (10) and the WHO AQG (5).
 Error bars: 95 % CI of the concentration–response function.
 
 **Fig. 8.** Annual mean PM2.5 by station, 2019–2025 (years with ≥ 75 % valid days; gaps not interpolated).

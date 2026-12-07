@@ -84,8 +84,8 @@ save(fig, "Fig3_daily_exceedance_asymmetry")
 
 # Fig 4 — attributable mortality rate
 fig, ax = mapfig()
-d.plot(ax=ax, column="rate_AN_cf5", cmap="Reds", legend=True, edgecolor="white", lw=0.3,
-       legend_kwds={"shrink": 0.45, "label": "Attributable deaths per 100,000 adults ≥30 y"})
+d.plot(ax=ax, column="rate_AN_cf5_std", cmap="Reds", legend=True, edgecolor="white", lw=0.3,
+       legend_kwds={"shrink": 0.45, "label": "Age-standardised attributable deaths per 100,000 adults ≥30 y"})
 fig.text(0.02, 0.03, SRC, fontsize=6, color="#555"); scalebar(ax); save(fig, "Fig4_attributable_mortality_UPZ")
 
 # Fig 5 — vulnerability index
@@ -114,7 +114,7 @@ scalebar(ax); save(fig, "Fig6_bivariate_exposure_deprivation")
 
 # Fig 7 — burden by counterfactual
 t = pd.read_csv(T / "hia_totals.csv").set_index("counterfactual").loc[H["counterfactuals"]]
-lab = ["National standard\n= WHO IT-2 (25 µg/m³)", "WHO IT-3\n(15)", "WHO IT-4\n(10)", "WHO AQG\n(5)"]
+lab = ["National now\n= WHO IT-2 (25 µg/m³)", "National 2030\n= WHO IT-3 (15)", "WHO IT-4\n(10)", "WHO AQG\n(5)"]
 fig, ax = plt.subplots(figsize=(6, 4))
 ax.bar(lab, t.AN_central, color=["#bbb", "#f1948a", "#cd6155", "#922b21"],
        yerr=[t.AN_central - t.AN_low, t.AN_high - t.AN_central], capsize=4)
