@@ -4,3 +4,5 @@ attributable death rate vs 5 µg/m³ (crude),-0.0335
 attributable death rate vs 5 µg/m³ (age-standardised),0.0767
 "PM2.5 (µg/m³), UPZ ranked by locality % subsidised",0.0327
 "PM2.5 (µg/m³), block-stratum level (persons ranked by stratum)",0.0192
+attributable fraction vs 5 µg/m³ (= rate with city-wide mortality rates; exposure only),0.0406
+age-standardised baseline death rate (locality rates),0.0416
