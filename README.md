@@ -103,4 +103,4 @@ Raw inputs remain under the terms of their publishers (see `data/raw/SOURCES.md`
 
 ## Citation
 
-See `CITATION.cff`. Please cite the Zenodo DOI of the release you used.
+See `CITATION.cff`. Archived at Zenodo: https://doi.org/10.5281/zenodo.24937053 (v1.0-submission).
