@@ -44,6 +44,7 @@ scripts/
   04_hia.py                 attributable mortality
   05_vulnerability.py       vulnerability index, deprivation quintiles
   06_figures.py             figures 1–8
+  07_sensitivity.py         exposure and RR sensitivity analyses
 data/raw/                   archived inputs (unchanged) + SOURCES.md
 data/processed/             intermediate files (regenerated)
 results/tables/             output tables (regenerated)
@@ -55,12 +56,13 @@ docs/                       methods, data dictionary, figure captions, review ch
 
 | Quantity | Value |
 |---|---|
-| Population-weighted mean PM2.5, 2021–2025 | 15.6 µg/m³ (UPZ range 12.4–23.4) |
-| Population above the WHO AQG (5) / national standard (25) | 100 % / 0 % |
+| Population-weighted mean PM2.5, 2021–2025 | 15.6 µg/m³ (UPZ range 11.4–25.0) |
+| Population above the WHO AQG (5) / national standard (25) | 100 % / 1.1 % (UPZ Carvajal, at the threshold) |
 | Station-days above 15 µg/m³ / above 37 µg/m³ | 41 % / 2 % |
-| Attributable deaths per year vs 5 µg/m³ | 2,486 (95 % CI 1,901–2,769; RR uncertainty only) |
-| … vs 10 / 15 (2030 national standard) / 25 (current standard) µg/m³ | 1,327 / 272 / 0 |
-| Concentration index of age-standardised attributable death rate over deprivation | 0.10 |
+| Attributable deaths per year vs 5 µg/m³ | 2,464 (95 % CI 1,885–2,745; RR uncertainty only) |
+| … vs 10 / 15 (2030 national standard) / 25 (current standard) µg/m³ | 1,304 / 337 / 0 |
+| Concentration index of age-standardised attributable death rate over deprivation | 0.11 |
+| Range across sensitivity analyses (results/tables/sensitivity.csv), vs 5 µg/m³ | 2,002–3,738 |
 
 ## Known limitations
 
@@ -68,8 +70,10 @@ docs/                       methods, data dictionary, figure captions, review ch
   UPZ, has only 3 valid years in 2021–2025 (2022 and 2023 fall below 75 % valid days). Its window
   mean uses the valid years only. The UPZ around it is therefore both the highest-exposure and the
   least well-observed area of the city.
-* Kriging is driven by 19 stations; the variogram is fixed (range 6 km, no nugget) because automatic
-  fitting with n = 19 collapsed to a flat surface. Cross-validation RMSE is 4.3 µg/m³ (2.1 without CSE).
+* Kriging is driven by 19 stations. Station means are harmonised to 2021–2025 with an additive
+  station + year model; the variogram (exponential, range and nugget) is chosen by leave-one-station-out
+  RMSE over 1–20 km, which is flat between 8 and 20 km (4.36–4.49 µg/m³). The selection is optimistic
+  (no nested CV); sensitivity.csv reports the alternatives.
 * Mortality is published by locality, not UPZ. Baseline deaths are allocated to UPZ with locality
   age- and sex-specific rates, so within a locality UPZ differ by age–sex structure and exposure,
   not by UPZ-specific rates. Natural causes come from an exact crosswalk of the PAHO 6/67 labels
