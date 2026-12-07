@@ -6,6 +6,7 @@ paths:
   figures: results/figures
   pm25_hourly: data/raw/rmcab/RMCAB_PM25_horario_2019-2025.csv
   pm10_hourly: data/raw/rmcab/RMCAB_PM10_horario_2019-2025.csv
+  pm25_hourly_2026: data/raw/rmcab/RMCAB_PM25_horario_2026.csv
   population: data/raw/population/202503_upz_proyeccion_retroproyeccion_poblacion_2005_2035.ods
   upz_zip: data/raw/public_space/upz_indicador_espacio_publico_geojson.zip
   upz_member: JSON/IndUPZ.json
