@@ -85,3 +85,18 @@ add("RR 1.127 (Orellano upper)", main, rr=o[2])
 out = pd.DataFrame(rows)
 out.round(2).to_csv(path("tables") / "sensitivity.csv", index=False)
 print(out.round(1).to_string(index=False))
+
+# Block-level HIA: apply the CRF to each residential block, then aggregate (review: spatial support).
+# UPZ baseline deaths are split across blocks in proportion to residential units (as in Eq. S9).
+b = blk[blk.units > 0].merge(d[["upz_code", "D0"]], on="upz_code")
+b["D0b"] = b.D0 * b.units / b.groupby("upz_code").units.transform("sum")
+lvl = []
+for rr_lab, rr in [("central", H["rr_per_10"]), ("lower", H["rr_low"]), ("upper", H["rr_high"])]:
+    beta = np.log(rr) / 10
+    for cf in H["counterfactuals"]:
+        lvl.append({"rr": rr_lab, "counterfactual": cf,
+                    "AN_upz_level": (d.D0 * (1 - np.exp(-beta * np.clip(d.pm25 - cf, 0, None)))).sum(),
+                    "AN_block_level": (b.D0b * (1 - np.exp(-beta * np.clip(b.pm25 - cf, 0, None)))).sum()})
+lvl = pd.DataFrame(lvl)
+lvl.round(2).to_csv(path("tables") / "hia_block_vs_upz.csv", index=False)
+print(lvl.round(1).to_string(index=False))
