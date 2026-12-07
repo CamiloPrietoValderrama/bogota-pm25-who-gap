@@ -111,7 +111,7 @@ ax.scatter(q.pm25_2026, y, color="#2e86c1", s=22, label="2026", zorder=3,
            facecolors=np.where(q.valid_2026, "#2e86c1", "white"))
 ax.set_yticks(y, [STATIONS.set_index("column").name[s] for s in q.station], fontsize=7)
 ax.axvline(15, ls="--", color="k", lw=0.8); ax.axvline(5, ls="--", color="#2e86c1", lw=0.8)
-ax.set_xlabel(f"Mean PM$_{{2.5}}$, 1 January to {end:%d %B} (µg/m³)")
+ax.set_xlabel(f"Mean PM$_{{2.5}}$, 1 January to {end.day} {end:%B} (µg/m³)")
 ax.legend(frameon=False, fontsize=7, loc="lower right"); ax.spines[["top", "right"]].set_visible(False)
 for ext in ("png", "pdf"):
     fig.savefig(path("figures") / f"FigS1_update_2026.{ext}", dpi=300, bbox_inches="tight")

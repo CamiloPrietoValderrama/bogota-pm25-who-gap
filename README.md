@@ -47,6 +47,7 @@ scripts/
   03b_hybrid.py             hybrid exposure model (satellite + land use), LOSO comparison
   07_sensitivity.py         exposure and RR sensitivity analyses
   08_uncertainty.py         Monte Carlo propagation (kriging simulation, RR, baseline deaths)
+  09_update_2026.py         supplementary update with provisional 2026 data (same-month comparison)
 data/raw/                   archived inputs (unchanged) + SOURCES.md
 data/processed/             intermediate files (regenerated)
 results/tables/             output tables (regenerated)

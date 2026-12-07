@@ -32,3 +32,7 @@ Population of each stratum in brackets.
 V6.GL.03 satellite-derived product as published (2021–2024), (c) the hybrid model (SatPM plus ordinary
 kriging of the station residuals), and (d) the difference hybrid − ordinary kriging. Leave-one-station-out
 RMSE and MAE (µg/m³) in each panel title. Triangles: RMCAB stations.
+
+**Fig. S1.** Mean PM2.5 by station from 1 January to 5 December: 2021–2025 (mean of valid years over the
+same calendar days) and 2026 (provisional data). Dashed lines: WHO AQG (5 µg/m³) and the 2030 national
+annual standard (15 µg/m³).

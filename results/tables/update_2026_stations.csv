@@ -1,0 +1,20 @@
+station,code,pm25_2021_2025_same_months,n_valid_years,pct_valid_days_2026,pm25_2026,days_gt_15_2026,days_gt_37_2026,valid_2026,change
+Centro de Alto Rendimiento,CDAR,12.674,5,94.1,9.95,71,0,True,-2.724
+Guaymaral,GYR,13.45,5,88.791,10.047,58,0,True,-3.403
+Kennedy,KEN,19.394,5,88.496,15.318,118,7,True,-4.075
+Las Ferias,LFR,14.067,5,92.33,11.92,89,2,True,-2.147
+Puente Aranda,PTE,14.994,5,84.071,7.946,42,0,True,-7.047
+MinAmbiente,MAM,13.107,5,93.215,10.08,68,0,True,-3.026
+San Cristobal,SCR,11.546,5,81.711,10.511,65,1,True,-1.035
+Movil Fontibon,MOV2,19.504,4,82.006,13.715,98,3,True,-5.789
+Movil 7ma,MOV,14.034,3,76.106,9.959,41,0,True,-4.075
+Suba,SUB,13.985,4,87.316,11.581,69,2,True,-2.403
+Tunal,TUN,16.419,5,92.625,13.491,105,3,True,-2.928
+Colina,COL,10.423,4,85.546,8.665,44,0,True,-1.758
+Usaquen,USQ,10.167,4,82.891,6.099,14,0,True,-4.067
+Ciudad Bolivar,CBV,16.621,5,80.236,12.268,88,2,True,-4.354
+Usme,USM,11.882,5,88.201,9.105,49,0,True,-2.777
+Jazmin,JAZ,14.84,5,85.546,11.265,83,2,True,-3.575
+Fontibon,FTB,18.124,5,84.956,16.133,133,4,True,-1.992
+Bolivia,BOL,13.921,4,87.316,9.378,57,1,True,-4.543
+Carvajal - Sevillana,CSE,32.595,3,86.431,20.508,176,31,True,-12.088

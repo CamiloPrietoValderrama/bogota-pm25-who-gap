@@ -96,3 +96,10 @@ UPZ are ranked by the unit-weighted mean socio-economic stratum (lower = more de
 population-weighted fractional ranks; tied values share a rank and a quintile. For each quintile we
 report population-weighted PM2.5 and crude and age-standardised attributable death rates, and we
 compute population-weighted concentration indices (results/tables/concentration_indices.csv).
+
+## Supplementary update with 2026 data (scripts/09_update_2026.py)
+2026 is incomplete (data to 5 December at download) and provisional, so it is not part of the main
+analysis. Each station's 2026 mean is compared with its mean over the same calendar days in the valid
+years of 2021–2025, which removes the seasonal bias of a partial year. The 2026 surface uses the main
+variogram and the same baseline deaths. Carvajal-Sevillana's 2026 mean is cross-checked against IDEAM's
+SISAIRE (20.3 µg/m³ for January–October).
