@@ -16,12 +16,15 @@ and are shifted to hour-start before aggregation.
   (Colombian 24-h standard, Res. 2254/2017).
 
 ## Exposure model
-Ordinary kriging (PyKrige 1.7) of the 19 station means, exponential variogram with sill = sample
-variance, practical range parameter 6 km and no nugget, on a 250 m grid in EPSG:3116. UPZ exposure
-is the mean of grid cells whose centroid falls inside the UPZ. Automatic variogram fitting with
-19 points produced a flat surface and was not used; the range was chosen by leave-one-station-out
-(LOSO) cross-validation among 2, 4 and 6 km with and without a 20 % nugget, and compared with IDW
-(power 1–3) and the global mean (`results/tables/kriging_cv.csv`).
+Ordinary kriging of the 19 harmonised station means, exponential variogram with sill = sample
+variance of the station means. Automatic variogram fitting with 19 points produced a flat surface
+and was not used; the practical range (1–20 km) and nugget share (0 or 0.2) were chosen by
+leave-one-station-out (LOSO) cross-validation: range 10 km, no nugget (LOSO RMSE 4.36 µg/m³,
+MAE 2.66). Kriging was compared with IDW (power 1–3) and the global mean
+(`results/tables/kriging_cv.csv`). Predictions are made on a 250 m grid in EPSG:3116 and at the
+interior point of every residential block. UPZ exposure is the mean of block predictions weighted
+by residential units (`exposure.upz_weighting: residential_units`); the area mean of grid cells
+whose centroid falls inside the UPZ is a sensitivity scenario.
 
 ## Health impact assessment
 Log-linear concentration–response function for long-term PM2.5 and natural-cause mortality in
