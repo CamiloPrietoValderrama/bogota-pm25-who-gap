@@ -1,11 +1,15 @@
 # Figure captions
 
+Repository file numbers differ from the manuscript. Manuscript main text: Fig. 1 = repo 1, Fig. 2 = repo 2,
+Fig. 3 = repo 7, Fig. 4 = repo 4, Fig. 5 = repo 9, Fig. 6 = repo 6, Fig. 7 = repo 10.
+Supplement: Fig. S1 = repo S1, Fig. S2 = repo 8, Fig. S3 = repo 3, Fig. S4 = repo 5.
+
 **Fig. 1.** Study area: the 112 urban UPZ of Bogotá and the 19 RMCAB stations measuring PM2.5,
 coloured by their 2021–2025 mean. Asterisks mark stations with fewer than five valid years.
 
-**Fig. 2.** Mean PM2.5 concentration 2021–2025 estimated by ordinary kriging (250 m grid; exponential
-variogram, 6 km range). Labels give station code and mean (µg/m³). Leave-one-station-out RMSE = 4.3 µg/m³
-(2.1 µg/m³ excluding Carvajal-Sevillana).
+**Fig. 2.** Mean PM2.5 concentration 2021–2025 estimated by ordinary kriging of the harmonised station means
+(250 m grid; exponential variogram, practical range 10 km, no nugget). Labels give station code and mean (µg/m³).
+Leave-one-station-out RMSE = 4.4 µg/m³ (2.3 µg/m³ excluding Carvajal-Sevillana).
 
 **Fig. 3.** Asymmetric compliance: share of valid days, 2021–2025, with a daily mean above the WHO 2021
 24-h guideline (15 µg/m³) and above the Colombian 24-h standard (37 µg/m³), by station.
