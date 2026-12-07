@@ -1,10 +1,10 @@
 method,parameters,rmse,mae,rmse_excl_CSE,mae_excl_CSE
 kriging_exponential,range=2000;nugget=0,4.983,3.24,2.85,2.418
-kriging_exponential,range=2000;nugget=0.2,5.001,3.274,2.879,2.453
+kriging_exponential,range=2000;nugget=0.2,4.998,3.267,2.873,2.446
 kriging_exponential,range=4000;nugget=0,4.622,2.757,2.426,1.948
-kriging_exponential,range=4000;nugget=0.2,4.717,2.841,2.54,2.026
+kriging_exponential,range=4000;nugget=0.2,4.697,2.824,2.516,2.01
 kriging_exponential,range=6000;nugget=0,4.316,2.51,2.129,1.732
-kriging_exponential,range=6000;nugget=0.2,4.444,2.629,2.245,1.838
+kriging_exponential,range=6000;nugget=0.2,4.416,2.6,2.216,1.812
 idw,power=1,4.609,2.894,2.503,2.108
 idw,power=2,4.51,2.739,2.595,1.987
 idw,power=3,4.8,3.134,3.205,2.425

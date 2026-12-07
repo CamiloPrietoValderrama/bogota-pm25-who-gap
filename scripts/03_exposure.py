@@ -16,9 +16,10 @@ X, Y, Z = st.X.values, st.Y.values, st.pm25.values
 
 
 def ok_model(x, y, z, rng=E["variogram_range_m"], nug=E["variogram_nugget"]):
+    # PyKrige's "sill" is the TOTAL sill (partial sill = sill - nugget); nug = nugget share of the total.
     v = z.var()
     return OrdinaryKriging(x, y, z, variogram_model=E["variogram_model"],
-                           variogram_parameters={"sill": v * (1 - nug), "range": rng, "nugget": v * nug})
+                           variogram_parameters={"sill": v, "range": rng, "nugget": v * nug})
 
 
 def idw(x, y, z, gx, gy, p):
